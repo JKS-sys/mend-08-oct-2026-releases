@@ -2,6 +2,12 @@
 
 Newest first. Downloads: https://github.com/JKS-sys/mend-08-oct-2026-releases/releases/latest · https://ipconfig.co.network/mend
 
+## Mend 1.0.40 — 17 Dec 2026
+
+- **Release: fixed "Library not loaded: libsimdjson.39.dylib".** Pour's node@22 stopped starting after its simdjson library was upgraded, so the release stopped at the first step. update.sh now checks that Node actually starts, reinstalls Pour's node@22 and simdjson once if not, and otherwise uses the official Node 22 LTS from nodejs.org (checked against its SHA-256 list, kept in the build cache). wrangler is now installed once into the build cache and run directly by that same Node (no npx, no shebang), so a broken Pour `node` (26) can no longer stop the Worker deploy, and that one is reinstalled too when it cannot start.
+- **Fixed: merging contacts in the Mac's list (iCloud, On My Mac) lost the notes.** macOS keeps contact notes away from apps it has not approved, so Mend never saved the merged description, and the notes of the cards merged away were deleted with them. Mend now reads and writes notes through the Contacts app itself: before a merge it reads every card's note, the merged card gets the full description ("Merged from N cards … Also known as …" with each card's details and note), and Undo puts each note back. macOS asks once whether Mend may control Contacts; if that is refused, nothing is merged and Mend says which switch to turn on. Notes edited in Mend are now saved for the Mac's list too.
+- **Another Mac: the DFU button steps aside on a Mac that cannot send the command.** After the USB-C controller refuses once, "Put it in DFU for me" is replaced by a plain note that this Mac cannot do it, pointing to the key combination below and to erasing from the other Mac's own startup options. "Try again" brings the button back.
+
 ## Mend 1.0.39 — 16 Nov 2026
 
 - **Put the other Mac in DFU: says plainly when this Mac cannot do it.** On some Macs the USB-C controller refuses every command from an app (the unlock, the reset and the DFU message). Mend now recognises that at the first try, stops retrying, no longer blames the cable, and gives the steps to put the other Mac in DFU by hand (desktop and laptop). The tool's compiler warnings no longer fill the log.
