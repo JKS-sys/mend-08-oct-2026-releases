@@ -2,6 +2,13 @@
 
 Newest first. Downloads: https://github.com/JKS-sys/mend-08-oct-2026-releases/releases/latest · https://ipconfig.co.network/mend
 
+## Mend 1.0.41 — 18 Dec 2026
+
+- **Contacts: merged names are kept in the name itself.** Merging now puts every other name after the first one, comma-separated, in the last name (or the first name when there is none): "Ravi Kumar, Ravi K". They used to go in the nickname, which iPhone lists hardly show and WhatsApp's contact editor drops. A name already inside the first one ("Ravi" in "Ravi Kumar") is not repeated.
+- **Contacts: stray backslashes in names are cleaned** ("Sgp\\\", "Ramesh\ Ramesh"). They were left by an app that escaped commas twice. The fixer finds and cleans them, merging ignores them, and reading vCards no longer turns an escaped backslash followed by n into a new line or loses a semicolon inside a name.
+- **Contacts: "Also the same name" in Duplicates.** Off by default; tick it to treat cards with exactly the same name (backslashes, capitals and marks ignored) as one person, for cards like "Sgp" that never shared a number.
+- **Contacts: names WhatsApp removed are put back.** WhatsApp's contact editor saves only some name fields, so editing a merged card there could drop its last name. The merge note now keeps the full name, and the fixer offers "Merged names another app removed" to restore it.
+
 ## Mend 1.0.40 — 17 Dec 2026
 
 - **Release: fixed "Library not loaded: libsimdjson.39.dylib".** Pour's node@22 stopped starting after its simdjson library was upgraded, so the release stopped at the first step. update.sh now checks that Node actually starts, reinstalls Pour's node@22 and simdjson once if not, and otherwise uses the official Node 22 LTS from nodejs.org (checked against its SHA-256 list, kept in the build cache). wrangler is now installed once into the build cache and run directly by that same Node (no npx, no shebang), so a broken Pour `node` (26) can no longer stop the Worker deploy, and that one is reinstalled too when it cannot start.
