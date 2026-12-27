@@ -1,14 +1,14 @@
 {
-  "version": "1.0.41",
-  "notes": "## Mend 1.0.41 — 18 Dec 2026\n\n- **Contacts: merged names are kept in the name itself.** Merging now puts every other name after the first one, comma-separated, in the last name (or the first name when there is none): \"Ravi Kumar, Ravi K\". They used to go in the nickname, which iPhone lists hardly show and WhatsApp's contact editor drops. A name already inside the first one (\"Ravi\" in \"Ravi Kumar\") is not repeated.\n- **Contacts: stray backslashes in names are cleaned** (\"Sgp\\\\\\\", \"Ramesh\\ Ramesh\"). They were left by an app that escaped commas twice. The fixer finds and cleans them, merging ignores them, and reading vCards no longer turns an escaped backslash followed by n into a new line or loses a semicolon inside a name.\n- **Contacts: \"Also the same name\" in Duplicates.** Off by default; tick it to treat cards with exactly the same name (backslashes, capitals and marks ignored) as one person, for cards like \"Sgp\" that never shared a number.\n- **Contacts: names WhatsApp removed are put back.** WhatsApp's contact editor saves only some name fields, so editing a merged card there could drop its last name. The merge note now keeps the full name, and the fixer offers \"Merged names another app removed\" to restore it.\n\n### Install\n\n- **macOS on Apple silicon** (M1 and newer): `curl -fsSL https://ipconfig.co.network/pour/install | sh` then `pour install --cask mend`\n\nFirst launch on macOS after a manual DMG install: `xattr -cr /Applications/Mend.app` (Mend is ad-hoc signed, not notarized).",
-  "pub_date": "2026-12-18T04:41:38Z",
+  "version": "1.0.42",
+  "notes": "## Mend 1.0.42 — 27 Dec 2026\n\n- **Contacts: only a shared mobile number makes duplicates.** \"Also the same name\" is gone from Duplicates; names never join cards.\n- **Contacts: fixed different people merged into one contact.** One card that held many people's numbers tied all of them together, so \"Merge all\" could join dozens of people. Now every card in a group must share a number with the others, and a card that ties unrelated people together is left alone.\n- **Contacts: Split.** Duplicates finds merged cards that hold different people and splits each into one contact per mobile number, with its own name, company and description. Repeated descriptions are kept once, leftover backslashes and \"(No description)\" lines go, and message logs are sorted oldest first. Preview shows the result before anything changes.\n\n### Install\n\n- **macOS on Apple silicon** (M1 and newer): `curl -fsSL https://ipconfig.co.network/pour/install | sh` then `pour install --cask mend`\n\nFirst launch on macOS after a manual DMG install: `xattr -cr /Applications/Mend.app` (Mend is ad-hoc signed, not notarized).",
+  "pub_date": "2026-12-27T04:33:42Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSUVLMDNkb2V5SDdiVURvNnJMYUdaTUQyRXNKeEhJZDdWTnRsejRGWTl6cXRNSGx2K0FyK1FpVFdaUksvaUdpc3RSTHRVY2I2d3pCMm5FU3ZiMDVaQ2oydGdaRFJwdndnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTY4ODUwCWZpbGU6TWVuZC5hcHAudGFyLmd6CXZlcnNpb246MS4wLjQxClBJd09BSnZoQ1BQd1BmWVY4eGExWmJQbERldUR1U20rSFFhY2xnV2J4bFVoVFY0YjFjMllRTDJ6M1lzWXVzQnZGSDhVYmx3K1VSUEluM3JwU3FadkR3PT0K",
-      "url": "https://github.com/JKS-sys/mend-08-oct-2026-releases/releases/download/v1.0.41/Mend_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSUVLMDNkb2V5SDhsNFdmcmVJU2FKNFhucys4UlQ0SXlxYzJUWlBKRHl2VldhV0lRb3YxdmtXRkFkeWF4dm1hSFpqVEtyd2FVMWNxYUNaOGxYUUdDbS9KcjlKVGFtN2c0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzQ1OTc1CWZpbGU6TWVuZC5hcHAudGFyLmd6CXZlcnNpb246MS4wLjQyCjZLZVBsUGp0TStCemZaSDk1R0ZmaDlVeWdlNmlvSFZ4ZmxJUHg0RVpudlFFN1I4OVQ1ejdLNkxXTWxaazJjRVZsU3JrT2tGYWhPOWs5T3ZJYzlKSkRRPT0K",
+      "url": "https://github.com/JKS-sys/mend-08-oct-2026-releases/releases/download/v1.0.42/Mend_aarch64.app.tar.gz"
     }
   },
   "downloads": {
-    "mac_arm": "Mend_1.0.41_aarch64.dmg"
+    "mac_arm": "Mend_1.0.42_aarch64.dmg"
   }
 }
