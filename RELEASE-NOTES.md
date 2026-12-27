@@ -2,6 +2,12 @@
 
 Newest first. Downloads: https://github.com/JKS-sys/mend-08-oct-2026-releases/releases/latest · https://ipconfig.co.network/mend
 
+## Mend 1.0.42 — 27 Dec 2026
+
+- **Contacts: only a shared mobile number makes duplicates.** "Also the same name" is gone from Duplicates; names never join cards.
+- **Contacts: fixed different people merged into one contact.** One card that held many people's numbers tied all of them together, so "Merge all" could join dozens of people. Now every card in a group must share a number with the others, and a card that ties unrelated people together is left alone.
+- **Contacts: Split.** Duplicates finds merged cards that hold different people and splits each into one contact per mobile number, with its own name, company and description. Repeated descriptions are kept once, leftover backslashes and "(No description)" lines go, and message logs are sorted oldest first. Preview shows the result before anything changes.
+
 ## Mend 1.0.41 — 18 Dec 2026
 
 - **Contacts: merged names are kept in the name itself.** Merging now puts every other name after the first one, comma-separated, in the last name (or the first name when there is none): "Ravi Kumar, Ravi K". They used to go in the nickname, which iPhone lists hardly show and WhatsApp's contact editor drops. A name already inside the first one ("Ravi" in "Ravi Kumar") is not repeated.
